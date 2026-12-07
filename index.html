@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ахмедов Руслан — Trainee Программист</title>
+<style>
+  :root{
+    --bg:#0f172a;
+    --bg-soft:#1e293b;
+    --card:#1e293b;
+    --text:#e2e8f0;
+    --muted:#94a3b8;
+    --accent:#38bdf8;
+    --accent-2:#818cf8;
+    --border:#334155;
+  }
+  body.light{
+    --bg:#f8fafc;
+    --bg-soft:#ffffff;
+    --card:#ffffff;
+    --text:#0f172a;
+    --muted:#475569;
+    --accent:#0284c7;
+    --accent-2:#6366f1;
+    --border:#e2e8f0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    transition:background .3s,color .3s;
+  }
+  a{color:var(--accent);text-decoration:none}
+  .container{max-width:1000px;margin:0 auto;padding:0 20px}
+
+  /* Header */
+  header{
+    position:fixed;top:0;left:0;right:0;
+    background:rgba(15,23,42,.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+    z-index:100;
+  }
+  body.light header{background:rgba(248,250,252,.85)}
+  nav{display:flex;justify-content:space-between;align-items:center;height:64px}
+  .logo{font-weight:700;font-size:1.1rem}
+  .logo span{color:var(--accent)}
+  nav ul{display:flex;gap:24px;list-style:none;align-items:center}
+  nav a{color:var(--muted);font-size:.95rem;transition:color .2s}
+  nav a:hover{color:var(--accent)}
+  .theme-btn{
+    background:var(--bg-soft);border:1px solid var(--border);
+    color:var(--text);border-radius:8px;padding:6px 10px;cursor:pointer;
+    font-size:1rem;transition:transform .2s;
+  }
+  .theme-btn:hover{transform:scale(1.05)}
+
+  /* Hero */
+  .hero{
+    min-height:100vh;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    text-align:center;padding:100px 20px 60px;position:relative;overflow:hidden;
+  }
+  .hero::before{
+    content:'';position:absolute;width:500px;height:500px;
+    background:radial-gradient(circle,var(--accent),transparent 70%);
+    opacity:.15;top:-100px;right:-100px;border-radius:50%;
+  }
+  .hero::after{
+    content:'';position:absolute;width:400px;height:400px;
+    background:radial-gradient(circle,var(--accent-2),transparent 70%);
+    opacity:.15;bottom:-100px;left:-100px;border-radius:50%;
+  }
+  .avatar{
+    width:130px;height:130px;border-radius:50%;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    display:flex;align-items:center;justify-content:center;
+    font-size:3rem;font-weight:700;color:#fff;margin-bottom:24px;
+    box-shadow:0 0 40px rgba(56,189,248,.4);
+    animation:float 4s ease-in-out infinite;
+  }
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  .hero h1{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:8px}
+  .hero h1 span{background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .role{color:var(--muted);font-size:1.2rem;margin-bottom:28px}
+  .badge{
+    display:inline-block;background:var(--bg-soft);border:1px solid var(--border);
+    padding:6px 16px;border-radius:999px;font-size:.85rem;color:var(--accent);
+    margin-bottom:20px;
+  }
+  .hero-btns{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+  .btn{
+    padding:12px 28px;border-radius:10px;font-weight:600;
+    transition:transform .2s,box-shadow .2s;display:inline-block;
+  }
+  .btn:hover{transform:translateY(-3px)}
+  .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;box-shadow:0 8px 20px rgba(56,189,248,.3)}
+  .btn-outline{border:1px solid var(--border);color:var(--text);background:var(--bg-soft)}
+
+  /* Sections */
+  section{padding:80px 0}
+  .section-title{
+    font-size:1.8rem;margin-bottom:8px;text-align:center;
+  }
+  .section-sub{color:var(--muted);text-align:center;margin-bottom:48px}
+  .section-title::after{
+    content:'';display:block;width:60px;height:4px;margin:12px auto 0;
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:2px;
+  }
+
+  /* About */
+  .about-card{
+    background:var(--card);border:1px solid var(--border);border-radius:16px;
+    padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:32px;
+  }
+  .about-card p{color:var(--muted);margin-bottom:14px}
+  .about-card strong{color:var(--text)}
+  .info-list{list-style:none}
+  .info-list li{padding:10px 0;border-bottom:1px dashed var(--border);display:flex;gap:10px}
+  .info-list li:last-child{border-bottom:none}
+  .info-list .label{color:var(--muted);min-width:110px}
+
+  /* Skills */
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+  .skill-card{
+    background:var(--card);border:1px solid var(--border);border-radius:14px;
+    padding:24px;transition:transform .2s,border-color .2s;
+  }
+  .skill-card:hover{transform:translateY(-6px);border-color:var(--accent)}
+  .skill-card h3{margin-bottom:16px;font-size:1.05rem;display:flex;align-items:center;gap:8px}
+  .skill-card ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+  .skill-card li{
+    background:var(--bg-soft);border:1px solid var(--border);
+    padding:4px 12px;border-radius:999px;font-size:.85rem;color:var(--muted);
+  }
+  .skill-card li:hover{color:var(--accent);border-color:var(--accent)}
+
+  /* Projects */
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+  .project-card{
+    background:var(--card);border:1px solid var(--border);border-radius:16px;
+    overflow:hidden;transition:transform .2s,box-shadow .2s;
+    display:flex;flex-direction:column;
+  }
+  .project-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(0,0,0,.3)}
+  .project-top{
+    height:140px;display:flex;align-items:center;justify-content:center;
+    font-size:2.6rem;background:linear-gradient(135deg,rgba(56,189,248,.15),rgba(129,140,248,.15));
+  }
+  .project-body{padding:22px;display:flex;flex-direction:column;flex:1}
+  .project-body h3{margin-bottom:8px;font-size:1.1rem}
+  .project-body p{color:var(--muted);font-size:.92rem;flex:1;margin-bottom:16px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+  .tags span{font-size:.75rem;background:var(--bg-soft);border:1px solid var(--border);padding:3px 10px;border-radius:999px;color:var(--accent)}
+  .project-link{font-size:.9rem;font-weight:600}
+
+  /* Contacts */
+  .contacts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;max-width:800px;margin:0 auto}
+  .contact-card{
+    background:var(--card);border:1px solid var(--border);border-radius:14px;
+    padding:26px;text-align:center;transition:transform .2s,border-color .2s;
+    display:block;color:var(--text);
+  }
+  .contact-card:hover{transform:translateY(-5px);border-color:var(--accent)}
+  .contact-card .icon{font-size:1.8rem;margin-bottom:10px}
+  .contact-card .name{font-weight:600;margin-bottom:4px}
+  .contact-card .value{color:var(--muted);font-size:.88rem;word-break:break-all}
+
+  footer{
+    text-align:center;padding:30px 20px;color:var(--muted);
+    border-top:1px solid var(--border);font-size:.9rem;
+  }
+
+  /* Reveal animation */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+
+  @media(max-width:768px){
+    nav ul{gap:14px}
+    nav ul li:not(:last-child){display:none}
+    .about-card{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <div class="logo">Ахмедов <span>Руслан</span></div>
+      <ul>
+        <li><a href="#about">Обо мне</a></li>
+        <li><a href="#skills">Навыки</a></li>
+        <li><a href="#projects">Проекты</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+        <li><button class="theme-btn" id="themeBtn" title="Сменить тему">🌙</button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="badge">🚀 Открыт к предложениям · Trainee / Junior</div>
+  <div class="avatar">АР</div>
+  <h1>Привет, я <span>Ахмедов Руслан</span></h1>
+  <p class="role">Trainee программист · Начинающий разработчик</p>
+  <div class="hero-btns">
+    <a href="#projects" class="btn btn-primary">Мои проекты</a>
+    <a href="#contacts" class="btn btn-outline">Связаться со мной</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <h2 class="section-title reveal">Обо мне</h2>
+    <p class="section-sub reveal">Коротко о том, кто я и чего хочу</p>
+    <div class="about-card reveal">
+      <div>
+        <p>Я — начинающий программист, который <strong>горит желанием развиваться</strong> в IT-сфере. Изучаю веб-разработку, пишу pet-проекты и постоянно прокачиваю навыки.</p>
+        <p>Моя цель — получить позицию <strong>Trainee / Junior разработчика</strong> в команде, где смогу учиться у опытных коллег, применять полученные знания и приносить пользу продукту.</p>
+        <p>Ответственный, усидчивый, быстро обучаюсь и не боюсь сложных задач. Готов работать как в офисе, так и удалённо.</p>
+      </div>
+      <ul class="info-list">
+        <li><span class="label">Локация:</span> Россия</li>
+        <li><span class="label">Формат:</span> Офис / Удалёнка / Гибрид</li>
+        <li><span class="label">Занятость:</span> Полная / Стажировка</li>
+        <li><span class="label">Языки:</span> Русский, English (B1)</li>
+        <li><span class="label">Статус:</span> Активно ищу работу</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background:var(--bg-soft)">
+  <div class="container">
+    <h2 class="section-title reveal">Навыки</h2>
+    <p class="section-sub reveal">Технологии, которые я изучаю и применяю</p>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <h3>🎨 Frontend</h3>
+        <ul><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>React (базово)</li><li>Адаптивная вёрстка</li></ul>
+      </div>
+      <div class="skill-card reveal">
+        <h3>⚙️ Backend</h3>
+        <ul><li>Python</li><li>Node.js (базово)</li><li>REST API</li><li>SQL</li></ul>
+      </div>
+      <div class="skill-card reveal">
+        <h3>🛠️ Инструменты</h3>
+        <ul><li>Git / GitHub</li><li>VS Code</li><li>Figma</li><li>Postman</li></ul>
+      </div>
+      <div class="skill-card reveal">
+        <h3>💡 Soft Skills</h3>
+        <ul><li>Обучаемость</li><li>Командная работа</li><li>Ответственность</li><li>Тайм-менеджмент</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <h2 class="section-title reveal">Проекты</h2>
+    <p class="section-sub reveal">Pet-проекты, которые я реализовал</p>
+    <div class="projects-grid">
+      <div class="project-card reveal">
+        <div class="project-top">📝</div>
+        <div class="project-body">
+          <h3>To-Do List</h3>
+          <p>Приложение для управления задачами с добавлением, удалением и фильтрацией. Данные хранятся в localStorage.</p>
+          <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+          <a href="#" class="project-link">Смотреть на GitHub →</a>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-top">🌦️</div>
+        <div class="project-body">
+          <h3>Weather App</h3>
+          <p>Погодное приложение с запросом к открытому API и отображением текущей погоды по городу.</p>
+          <div class="tags"><span>JavaScript</span><span>API</span><span>Fetch</span></div>
+          <a href="#" class="project-link">Смотреть на GitHub →</a>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-top">🎬</div>
+        <div class="project-body">
+          <h3>Movie Search</h3>
+          <p>Поиск фильмов по названию с использованием внешнего API, карточки фильмов и обработка состояний загрузки.</p>
+          <div class="tags"><span>React</span><span>API</span><span>CSS</span></div>
+          <a href="#" class="project-link">Смотреть на GitHub →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section id="contacts" style="background:var(--bg-soft)">
+  <div class="container">
+    <h2 class="section-title reveal">Контакты</h2>
+    <p class="section-sub reveal">Буду рад вашему сообщению</p>
+    <div class="contacts-grid">
+      <a href="mailto:ruslan.ahmedov@example.com" class="contact-card reveal">
+        <div class="icon">✉️</div>
+        <div class="name">Email</div>
+        <div class="value">ruslan.ahmedov@example.com</div>
+      </a>
+      <a href="https://t.me/username" target="_blank" class="contact-card reveal">
+        <div class="icon">💬</div>
+        <div class="name">Telegram</div>
+        <div class="value">@username</div>
+      </a>
+      <a href="https://github.com/username" target="_blank" class="contact-card reveal">
+        <div class="icon">🐙</div>
+        <div class="name">GitHub</div>
+        <div class="value">github.com/username</div>
+      </a>
+      <a href="tel:+70000000000" class="contact-card reveal">
+        <div class="icon">📞</div>
+        <div class="name">Телефон</div>
+        <div class="value">+7 (000) 000-00-00</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © <span id="year"></span> Ахмедов Руслан · Trainee программист
+</footer>
+
+<script>
+  // Тема
+  const themeBtn = document.getElementById('themeBtn');
+  const saved = localStorage.getItem('theme');
+  if (saved === 'light') { document.body.classList.add('light'); themeBtn.textContent = '☀️'; }
+  themeBtn.addEventListener('click', () => {
+    document.body.classList.toggle('light');
+    const isLight = document.body.classList.contains('light');
+    themeBtn.textContent = isLight ? '☀️' : '🌙';
+    localStorage.setItem('theme', isLight ? 'light' : 'dark');
+  });
+
+  // Год
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Появление при скролле
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
